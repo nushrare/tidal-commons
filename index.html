@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tidal Commons · Mumbai 2075</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#f8efdc;--ink:#073f43;--red:#a93720;--gold:#f3ac37;--rule:#bcb7a1}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.35 Arial,sans-serif}body:after{content:"";position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.29' filter='url(%23a)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");pointer-events:none;mix-blend-mode:multiply;z-index:4}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{background:var(--ink);color:var(--paper);padding:12px 3vw}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;line-height:1.06}h1{font-size:clamp(28px,3vw,50px);letter-spacing:-1.4px}h2{font-size:clamp(26px,2.2vw,38px);margin:9px 0}h3{font-size:22px;margin:20px 0 7px}small,.k{font:bold 12px/1.3 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase}header small{color:#ffbd55}button,textarea{font:inherit;color:inherit}button{cursor:pointer;background:transparent;padding:10px 13px;border:1px solid var(--rule);font-weight:bold;border-radius:3px;transition:background .2s}button:hover{background:#e6dbbf}button:focus-visible{outline:4px solid #dd751f;outline-offset:2px}nav button{border-color:#ffffff60}nav button:hover{background:#276260}button:disabled{opacity:.55;cursor:default}
+main{max-width:1780px;margin:0 auto;display:grid;grid-template-columns:clamp(304px,26vw,412px) minmax(0,1fr);padding:1.5vw 3vw 0;gap:2vw}
+aside{border-right:1px solid var(--rule);padding-right:2vw}#plans,#fixes{display:grid;gap:6px;margin:13px 0}#plans button,#fixes button{text-align:left;display:flex;gap:11px;align-items:center;padding:9px}button em{font: bold 23px Georgia;min-width:33px;text-align:center}button span{display:block;font-weight:400;font-size:13px;margin-top:3px}
+[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}[aria-pressed=true] em{color:var(--gold)}.red{color:var(--red)}.cta,.cta:hover{background:var(--red);color:white;border:0;padding:14px;width:100%}.cta:hover{background:#812916}.cta.alt{background:var(--ink)}#phase{display:flex;gap:4px;margin-bottom:13px}#phase button{flex:1;padding:7px 2px;font: bold 12px 'Courier New';text-transform:uppercase}
+#map{display:block;width:100%;background:#ded8b7;border:1px solid #9d9b82}#routes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}#routes button{text-align:left;border:0;border-top:4px solid var(--ink);border-radius:0;padding:9px 5px;line-height:1.28}#routes button.blocked{border-color:var(--red)}#routes b{font: bold 18px Georgia}#routes button.chosen{background:#eadfbe}#routes small{letter-spacing:0;display:block;margin-bottom:4px}.mapTop{margin-bottom:9px}.mapTop strong{font: bold 20px Georgia}footer{margin:12px 3vw 0;padding:11px 0;border-top:1px solid var(--rule);font:12px Arial}dialog{width:min(630px,94vw);border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:26px;max-height:88vh}dialog::backdrop{background:#032f35b8}dialog p{margin:11px 0}textarea{width:100%;padding:9px;background:#fff9ed;resize:vertical}#note{margin:10px 0;font-size:14px}#note:empty{display:none}.line{border-top:1px solid var(--rule);padding:9px 0}.credits{font:italic 17px Georgia;margin:14px 0}#map text{font:bold 16px Arial}#map .tag{font: bold 14px 'Courier New';letter-spacing:1px}.rain{animation:fall 1.2s linear infinite;pointer-events:none}@keyframes fall{to{transform:translate(-10px,28px)}}.route{animation:draw .68s ease-out}@keyframes draw{from{stroke-dashoffset:600;stroke-dasharray:600}to{stroke-dashoffset:0;stroke-dasharray:600}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:880px){main{display:flex;flex-direction:column;padding:14px}aside{border:0;padding:0}header,footer{flex-wrap:wrap}#plans,#fixes{grid-template-columns:repeat(3,1fr)}#plans button,#fixes button{display:block}nav button{font-size:13px}#routes b{font-size:15px}#routes button span{font-size:12px}.mapTop small{letter-spacing:0}#map{min-width:640px}.scroll{overflow:auto}}
+@media(max-width:560px){#plans,#fixes{grid-template-columns:1fr}#plans button,#fixes button{display:flex}.row{flex-wrap:wrap}#routes{grid-template-columns:1fr}#routes button{padding:6px}header small{font-size:10px}}
+@media print{body>*:not(dialog){display:none!important}dialog[open]{position:static;max-height:none;width:100%;border:0}dialog button{display:none}}
+</style>
+<header><div class="row"><svg width="55" height="51" viewBox="0 0 55 51" aria-hidden="true"><circle cx="27" cy="23" r="20" fill="#ed9a2c"/><path fill="#073f43" d="M0 28Q13 19 27 28T55 28V51H0"/><path id="w" d="M0 29Q13 20 27 29T55 29" fill="none" stroke="#fff2d5" stroke-width="2"/><use href="#w" y="6"/><use href="#w" y="12"/></svg><div><small>Mumbai &nbsp; / &nbsp; 2075</small><h1>Tidal Commons</h1></div></div><nav><button onclick="guide()">How to play</button><button onclick="research()">Research</button><button onclick="resetGame()">↺ Reset</button></nav></header>
+<main><aside><div id="phase"></div><div id="controls"></div><div id="note" role="status"></div></aside>
+<section><div class="row mapTop"><small id="weather"></small><strong id="count" aria-live="polite"></strong></div>
+<div class="scroll"><svg id="map" viewBox="0 0 980 565" role="img" aria-label="Illustrated fictional neighbourhood map. Route results are listed below."></svg></div>
+<div id="routes"></div><div class="row"><small>Choose a journey to trace it on the map</small><button id="compare" onclick="compare()">Compare plans ↗</button></div></section></main>
+<footer><b>ANUSHKA JAIN &nbsp; / &nbsp; CITY OF EXPERIENCES &nbsp; / &nbsp; 03</b><span>Fictional Mumbai waterfront · Illustrative access rules · No flood forecast</span></footer>
+<dialog id="modal"><div class="row"><small class="red">Tidal Commons / Mumbai 2075</small><button onclick="modal.close()">Close ×</button></div><div id="inside"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),modal=$('modal'),paper='#fff3d8',ink='#073f43',red='#ae3824',gold='#f6ae34';
+const plans=[
+['Raised promenade','Keep the high street open. The promenade has stairs and cuts across the landing.','An elevated street keeps Ira moving. The stairs block her father’s route, and the landing needs a link to the market.'],
+['Floodable park','Give water room inland. The shelter path stays high, but two market approaches cross the basin.','The park fills as designed. The accessible shelter path stays dry while two market approaches disappear.'],
+['Working waterfront','Protect the landing and market lane. Two inland streets remain low.','The catch can reach the market. Water cuts off the two routes from home.']
+];
+const people=['Ira','Ira’s father','Fish seller'],trips=['Home to market','Home to shelter','Landing to market'];
+const blocks=[['','Stairs at the shelter','Gap at the landing'],['Flooded market road','','Flooded loading lane'],['Flooded high street','Flooded shelter lane','']];
+const projects=[['','Step-free ramp','Loading bridge'],['Raised market path','','Raised loading lane'],['Elevated high street','Accessible causeway','']];
+let plan=0,phase=0,fix=-1,focusRoute=-1,record='',draft='';
+const openAt=(i,p=plan,f=fix)=>p===i||f===i;
+function label(x,y,t,w,c=ink){return '<g transform="translate('+x+' '+y+')"><rect x="'+(-w/2)+'" y="-15" width="'+w+'" height="29" rx="2" fill="'+c+'"/><text text-anchor="middle" y="5" fill="'+paper+'">'+t+'</text></g>'}
+function home(x,y,w,h,c,rows=2){
+let s='<g transform="translate('+x+' '+y+')" stroke="#493e30" stroke-width="1.2"><path d="M0 0h'+w+'l22 -15v'+h+'l-22 15H0Z" fill="#887457"/><rect width="'+w+'" height="'+h+'" fill="'+c+'"/><path d="M-4 0L14 -17H'+(w+17)+'L'+(w+4)+' 0Z" fill="#ad492c"/>';
+for(let i=5;i<w;i+=7)s+='<path d="M'+i+' -2l14 -13" stroke="#ea9a5c"/>';
+for(let r=0;r<rows;r++){let b=7+r*h/rows;for(let i=7;i<w-9;i+=17)s+='<path d="M'+i+' '+(b+12)+'v-8a5 5 0 0 1 10 0v8Z" fill="#205353"/><path d="M'+(i+5)+' '+b+'v12" stroke="#cba971"/>';s+='<path d="M0 '+(b+15)+'h'+w+'" stroke="#765e47" stroke-width="2"/>'}
+return s+'</g>'}
+function palms(x,y,k=1){return '<use href="#palm" transform="translate('+x+' '+y+') scale('+k+')"/>'}
+function draw(){
+let wet=phase>0,s=`<defs>
+<pattern id="sea" width="65" height="21" patternUnits="userSpaceOnUse"><path d="M-5 4q13 -6 29 0t32 0t32 0M12 13q11 -4 25 0t20 0" fill="none" stroke="#a7d0b9" opacity=".46"/></pattern>
+<pattern id="rain" width="42" height="28" patternUnits="userSpaceOnUse"><path d="M14 0l-5 14M35 14l-5 14" stroke="#daf4ed" stroke-width="2" opacity=".58"/></pattern>
+<pattern id="line" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#483c2b" opacity=".28"/></pattern>
+<g id="palm"><path d="M0 0Q10 -39 0 -63" fill="none" stroke="#60462e" stroke-width="5"/><g fill="#286050" stroke="#123d37"><path d="M0 -60Q-29 -75 -32 -40Q-23 -57 0 -60Q-9 -51 -4 -29Q2 -51 0 -60Q21 -60 31 -38Q33 -67 0 -60Q14 -77 29 -70Q12 -91 0 -60Q-14 -95 -32 -76Q-6 -76 0 -60"/></g></g>
+<g id="boat" stroke="#493c2b" stroke-width="1.5"><path d="M-37 1Q-5 35 38 1Z" fill="#a43720"/><path d="M-38 0H40" stroke="#ffbe53" stroke-width="4"/><path d="M-3 -45V1M-3 -44L-31 -5H-3ZM2 -36L27 -5H2Z" fill="#fff2d5"/></g></defs>
+<rect width="980" height="565" fill="${wet?'#26616a':'#287c7a'}"/><rect width="980" height="565" fill="url(#sea)"/>
+<path d="M0 0H820L785 90L806 190L761 244L786 345L743 441L618 467L537 521L420 500L320 561L0 580Z" fill="#dfcf9f" stroke="#f9ebce" stroke-width="16"/>
+<path d="M0 0H820L785 90L806 190L761 244L786 345L743 441L618 467L537 521L420 500L320 561L0 580Z" fill="url(#line)" opacity=".28"/>
+<g fill="none" stroke="#fff1cd" stroke-width="39"><path d="M0 162H760M174 0V522M450 0V466M710 0V418H0M0 366H710V162H822"/></g>
+<path d="M260 206H396V308L310 325L232 295Z" fill="#92a66c" stroke="#677955" stroke-width="3"/>
+<path d="M726 162H869" stroke="#654b38" stroke-width="37"/><path d="M726 162H868" stroke="#e3ae72" stroke-width="30" stroke-dasharray="9 2"/>
+<use href="#boat" x="900" y="151"/><use href="#boat" transform="translate(846 312) scale(.8)"/><use href="#boat" transform="translate(632 525) scale(.58)"/>
+<text x="830" y="431" text-anchor="middle" fill="#e0eee1" class="tag" transform="rotate(-18 830 431)">ARABIAN SEA</text>`;
+for(let [x,y,w,h,c,r] of [[23,60,80,66,'#f6cc86',2],[126,54,91,73,'#efaf78',3],[280,72,94,47,'#f7d59a',2],[495,50,74,74,'#e9ad66',3],[576,74,93,53,'#fff1c9',2],[24,252,80,54,'#d78557',2],[44,427,60,65,'#eaa35e',2],[516,241,105,63,'#e5a65e',2],[251,435,72,58,'#e69363',2],[337,420,66,59,'#ebbc72',2]])s+=home(x,y,w,h,c,r);
+for(let v of [[120,132,.84],[250,131,1],[401,121,.65],[81,250,.82],[760,120,1],[315,301,.8],[374,316,.8],[485,311,.74],[272,314,.68],[635,130,.68],[635,319,1],[746,310,.75],[396,490,.85],[48,525,.8],[228,513,.9],[473,471,.7]])s+=palms(...v);
+s+='<g transform="translate(130 453)"><path d="M0 57V0H91V57Z" fill="#fff3d8" stroke="#685444" stroke-width="2"/><path d="M-9 0L46 -29L99 0Z" fill="#a24a2e"/><path d="M44 12V43M29 27H59" stroke="#0d655f" stroke-width="10"/></g>';
+for(let i=0;i<3;i++)s+='<g transform="translate('+(545+i*53)+' 396)"><rect width="52" height="39" fill="#713828"/><path d="M0 0H51L43 -21H8Z" fill="#d5653e"/><path d="M13 -20L9 0M26 -20V0M39 -20L43 0" stroke="#fff2cb" stroke-width="8"/><path d="M3 26H48" stroke="#eda439" stroke-width="11" stroke-dasharray="9 2"/></g>';
+let paths=['M174 162H450V366H710','M174 162V471','M835 162H710V366'],markers=[[450,255],[174,320],[710,257]],centers=[[310,162],[174,232],[762,162]];
+if(plan===1)s+='<path d="M395 209Q456 187 510 222L669 197Q772 213 741 295L641 349H444Z" fill="#759b65" opacity=".44"/>';
+if(wet){
+for(let i=0;i<3;i++)if(i!==plan&&!(plan===0)){
+let [x,y]=markers[i];s+='<g transform="translate('+x+' '+y+')"><path id="pool'+i+'" d="M-66 -2Q-82 -48 -21 -45Q14 -70 38 -33Q111 -20 64 22Q21 63 -25 38Q-96 47 -66 -2Z" fill="#227c83" opacity=".88"/><use href="#pool'+i+'" fill="url(#sea)"/><path d="M-48 -6q13 -8 27 0t27 0t27 0M-32 10q13 -8 27 0t27 0t27 0" fill="none" stroke="#c3e1cd" stroke-width="3"/></g>'}
+s+='<rect x="0" y="-35" width="1050" height="650" fill="url(#rain)" class="rain"/>'}
+for(let i=0;i<3;i++){
+let ok=!wet||openAt(i),[x,y]=markers[i],[cx,cy]=centers[i];
+s+='<g opacity="'+(focusRoute===-1||focusRoute===i?1:.28)+'">';
+if(i===plan||i===fix)s+='<path d="'+paths[i]+'" stroke="#81634c" stroke-width="25" fill="none"/><path d="'+paths[i]+'" stroke="#fdeac3" stroke-width="21" fill="none"/>';
+s+='<path d="'+paths[i]+'" fill="none" stroke="'+(ok?ink:red)+'" stroke-width="10" stroke-linejoin="round" '+(ok?'class="route"':'stroke-dasharray="14 7"')+'/>';
+if(ok)s+='<path d="'+paths[i]+'" fill="none" stroke="'+gold+'" stroke-width="4"/>';
+s+='<circle cx="'+cx+'" cy="'+cy+'" r="16" fill="'+(ok?ink:red)+'" stroke="'+paper+'" stroke-width="2"/><text x="'+cx+'" y="'+(cy+6)+'" fill="white" text-anchor="middle">'+(i+1)+'</text>';
+if(!ok||i===fix)s+='<g transform="translate('+x+' '+y+')"><circle r="20" fill="'+(ok?ink:red)+'" stroke="'+paper+'" stroke-width="3"/><path d="'+(ok?'M-10 0L-2 8L11 -8':'M-8 -8L8 8M8 -8L-8 8')+'" stroke="white" stroke-width="4" fill="none"/></g>';
+s+='</g>'}
+for(let [x,y,t,dx,dy,w] of [[174,162,'Home',0,-40,85],[174,471,'Shelter',0,59,94],[710,366,'Market',0,46,92],[835,162,'Landing',12,42,111]]){s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+gold+'" stroke="'+ink+'" stroke-width="5"/>'+label(x+dx,y+dy,t,w)}
+s+=label(138,26,'0'+(plan+1)+'  /  '+plans[plan][0],252)+label(854,531,wet?'MONSOON':'DRY DAY',148,wet?red:ink);
+$('map').innerHTML=s;
+}
+function render(){
+let wet=phase>0,n=wet?(fix===-1?1:2):3;
+$('phase').innerHTML=['Plan','Test','Decide'].map((a,i)=>'<button aria-pressed="'+(phase===i)+'" onclick="step('+i+')" '+(i===2&&!wet?'disabled':'')+'>'+('0'+(i+1))+' '+a+'</button>').join('');
+let c='<small class="red">Neighbourhood hearing / 2075</small>';
+if(!wet)c+='<h2>Who gets through?</h2><p>Ira sells produce at the market. Her father uses a cane. A fish seller needs a clear path for the catch. Pick a plan for their shared waterfront.</p><div id="plans">'+plans.map(([title,desc],i)=>'<button aria-pressed="'+(plan===i)+'" onclick="choose('+i+')"><em>'+'ABC'[i]+'</em><div>'+title+'<span>'+desc+'</span></div></button>').join('')+'</div><button class="cta" onclick="step(1)">Run the monsoon &nbsp; →</button><p class="credits">Which journey would you protect first?</p>';
+if(phase===1)c+='<h2>One more connection</h2><p>'+plans[plan][2]+'</p><div class="row" style="margin-top:18px"><small>Works budget</small><b>'+(fix===-1?'● ● &nbsp; 2 left':'○ ○ &nbsp; 0 left')+'</b></div><div id="fixes">'+projects[plan].map((t,i)=>!t?'':'<button aria-pressed="'+(fix===i)+'" onclick="upgrade('+i+')"><em>'+(fix===i?'✓':'+')+'</em><div>'+t+'<span>2 tokens · '+trips[i]+'</span></div></button>').join('')+'</div><p>Each project uses both tokens. Choose another to swap, or tap again to undo.</p><br><button class="cta" onclick="step(2)">Review decision →</button><button style="width:100%;margin-top:8px" onclick="step(0)">Try another plan</button>';
+if(phase===2)c+='<h2>Whose route is left?</h2><p>'+summary()+'</p><h3>Your recommendation</h3><p>Why this choice? What would you change next?</p><textarea rows="4" aria-label="Reason for the decision" placeholder="We chose this plan because…" oninput="draft=this.value"></textarea><button class="cta" onclick="save()">Save decision as text ↓</button><button style="width:100%;margin-top:8px" onclick="step(1)">Revise the plan</button>';
+$('controls').innerHTML=c;if(phase===2)document.querySelector('textarea').value=draft;
+$('weather').textContent=wet?'Monsoon  /  '+plans[plan][0]:'Dry day  /  All routes available';
+$('count').textContent=n+' of 3 journeys open';
+$('note').textContent=phase===1&&fix!==-1?people[fix]+' now has a route. '+people.find((_,i)=>!openAt(i))+' still needs a connection.':'';
+$('routes').innerHTML=trips.map((t,i)=>{let ok=!wet||openAt(i);return '<button aria-pressed="'+(focusRoute===i)+'" class="'+(ok?'':'blocked ')+(focusRoute===i?'chosen':'')+'" onclick="trace('+i+')"><small style="color:'+(ok?ink:red)+'">'+(i+1)+' / '+people[i]+' · '+(ok?'Open':'Blocked')+'</small><b>'+t+'</b><span>'+(!wet?'Available in dry weather':i===fix?projects[plan][i]:ok?'Protected by this plan':blocks[plan][i])+'</span></button>'}).join('');
+draw()
+}
+function step(i){phase=i;focusRoute=-1;render()}
+function choose(i){if(plan!==i){fix=-1;draft=''}plan=i;render()}
+function upgrade(i){fix=fix===i?-1:i;focusRoute=-1;draft='';render()}
+function trace(i){focusRoute=focusRoute===i?-1:i;render();$('routes').children[i].focus({preventScroll:true})}
+function resetGame(){plan=0;fix=-1;draft='';step(0)}
+function summary(){return plans[plan][0]+' with '+(fix===-1?'no additional works':projects[plan][fix].toLowerCase())+'. Open during the monsoon — '+trips.filter((_,i)=>openAt(i)).join(', ')+'. Still blocked — '+trips.filter((_,i)=>!openAt(i)).join(', ')+'.'}
+function save(){let txt=['TIDAL COMMONS  /  MUMBAI 2075','Neighbourhood decision · Anushka Jain · City of Experiences','',summary(),'Tokens used: '+(fix===-1?0:2)+' of 2','',...trips.map((t,i)=>people[i]+' — '+t+' / '+(openAt(i)?'Open':blocks[plan][i])),'','Reason and next steps',draft||'No note entered.','','Fictional classroom exercise. These outcomes are illustrative and do not predict actual flood conditions.'].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download='Tidal-Commons-'+('ABC'[plan])+'-decision.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('note').textContent='Decision prepared. Check your browser downloads.'}
+function show(t,s){$('inside').innerHTML='<h2>'+t+'</h2>'+s;modal.showModal()}
+function compare(){show('Three plans under rain',plans.map(([t,,s],i)=>'<div class="line"><b>'+('ABC'[i])+' / '+t+'</b><p>'+s+'</p><button onclick="modal.close();choose('+i+');fix=-1;draft=\'\';step(1)">Test '+t.toLowerCase()+' →</button></div>').join('')+'<small>Comparing original plans before upgrades. Testing starts a fresh round.</small>')}
+function guide(){show('A three-minute hearing','<p>Choose one person to speak for each journey. Ira needs to get to work, her father needs step-free shelter access, and the fish seller needs a loading route.</p><h3>1. Pick a plan</h3><p>Follow the numbered lines from home and the landing. Predict who can still get through in heavy rain.</p><h3>2. Spend two tokens</h3><p>Run the monsoon. A dashed red path and × mark an interruption. Each base plan protects one route. Each upgrade restores one more. Try both options and compare the trade-offs.</p><h3>3. Vote and record</h3><p>Choose a plan together. Record your reason and identify the next connection you would fund. Save the decision locally.</p><p class="line">These are invented rules for discussion. No real routes, flood depths, costs or safety advice are modelled.</p>')}
+function research(){show('What does resilience measure?','<p>Mumbai’s 2050 net-zero ambition addresses emissions. It cannot tell Ira whether her father can reach a shelter during a flood.</p><h3>From the timeline</h3><p><b>2008 and 2019 · Getting to work</b><br>Housing research and commuting data led to Ira’s door-to-door journey.</p><p><b>2022–24 · Working waterfront</b><br>Worli fishers sought a wider boat passage. BMC recorded a proposal to widen the span. Here, the fish seller needs the whole route from landing to market.</p><p><b>2022 · Shelter access</b><br>Mumbai’s Climate Action Plan estimated that the share of residents within a kilometre’s walk of a flood shelter could fall from 75.9% to 46.5% during flooding.</p><p class="line"><b>What this model measures</b><br>The count represents three fictional journeys, each weighted equally. It measures continuity under preset conditions. It does not estimate emissions, hydrology or citywide access.</p><small>Source · Anushka Jain, Mumbai research workbook, Timeline Evidence E01–E09 and Assignment 1.</small>')}
+render()
+</script></html>
